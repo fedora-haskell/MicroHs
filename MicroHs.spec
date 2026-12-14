@@ -11,7 +11,7 @@
 %bcond_without compiler_bootstrap
 
 Name:           MicroHs
-Version:        0.17.9.0
+Version:        0.17.11.0
 %forgemeta
 Release:        1%{?dist}
 Summary:        A small compiler for Haskell
@@ -61,7 +61,7 @@ combinators and can compile itself.
 %ghc_bin_build
 # End cabal-rpm build
 %else
-make %{?with_compiler_bootstrap:bootstrap} bin/cpphs
+make %{?with_compiler_bootstrap:bootstrap} libexec/cpphs
 %endif
 
 %install
@@ -92,11 +92,19 @@ MHS_PREFIX=%{buildroot}%{mhsdir} %{buildroot}%{_bindir}/mhs Example -r
 %license LICENSE
 %doc README.md
 %{_bindir}/mhs
-%{mhsdir}
+%dir %{mhsdir}
+%dir %{mhsdir}/bin
+%{mhsdir}/bin/mhs
+%{mhsdir}/lib
+%dir %{mhsdir}/libexec
+%{mhsdir}/libexec/cpphs
 # End cabal-rpm files
 
 
 %changelog
+* Mon Dec 14 2026 Jens Petersen <petersen@redhat.com> - 0.17.11.0-1
+- https://github.com/augustss/MicroHs/compare/v0.17.9.0...v0.17.11.0
+
 * Wed Dec 09 2026 Jens Petersen <petersen@redhat.com> - 0.17.9.0-1
 - https://github.com/augustss/MicroHs/compare/v0.17.0.0...v0.17.9.0
 
