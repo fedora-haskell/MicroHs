@@ -11,7 +11,7 @@
 %bcond_without compiler_bootstrap
 
 Name:           MicroHs
-Version:        0.18.0.1
+Version:        0.18.3.0
 %forgemeta
 Release:        1%{?dist}
 Summary:        A small compiler for Haskell
@@ -104,6 +104,9 @@ MHS_PREFIX=%{buildroot}%{mhsdir} %{buildroot}%{_bindir}/mhs Example -r
 
 
 %changelog
+* Thu Dec 24 2026 Jens Petersen <petersen@redhat.com> - 0.18.3.0-1
+- https://github.com/augustss/MicroHs/compare/v0.18.0.1...v0.18.3.0
+
 * Wed Dec 16 2026 Jens Petersen <petersen@redhat.com> - 0.18.0.1-1
 - https://github.com/augustss/MicroHs/compare/v0.17.11.0...v0.18.0.1
 
